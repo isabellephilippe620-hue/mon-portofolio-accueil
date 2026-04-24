@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Isabelle — Graphiste</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --rose-blush:   #f9eff0;
+      --rose-soft:    #f2d9dc;
+      --rose-mid:     #e8b8be;
+      --rose-accent:  #c97d88;
+      --rose-deep:    #9e5a65;
+      --white:        #fffcfd;
+      --text-dark:    #3b2528;
+      --text-mid:     #7a5258;
+      --text-light:   #b48990;
+      --serif:        'Playfair Display', Georgia, serif;
+      --sans:         'Jost', sans-serif;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--text-dark);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 4rem;
+      background: rgba(255, 252, 253, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,125,136,0.12);
+      transition: padding 0.4s ease;
+    }
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      color: var(--rose-deep);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .nav-links a {
+      color: var(--text-mid);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--rose-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--rose-deep); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--rose-accent);
+      padding: 0.65rem 1.6rem;
+      border-radius: 100px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--rose-deep);
+      transform: translateY(-1px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 5rem 6rem 8rem;
+      background: var(--white);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose-accent);
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-kicker::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--rose-mid);
+      display: block;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--text-dark);
+      margin-bottom: 1.6rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose-deep);
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-mid);
+      max-width: 38ch;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--rose-deep);
+      padding: 1rem 2.4rem;
+      border-radius: 100px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 6px 28px rgba(158,90,101,0.22);
+    }
+    .btn-primary:hover {
+      background: var(--rose-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(158,90,101,0.3);
+    }
+    .btn-ghost {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-mid);
+      border-bottom: 1px solid var(--rose-mid);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--rose-deep); border-color: var(--rose-accent); }
+
+    .hero-right {
+      position: relative;
+      background: var(--rose-blush);
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      mix-blend-mode: multiply;
+      transition: transform 8s ease;
+    }
+    .hero-right:hover img { transform: scale(1.04); }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(249,239,240,0.35) 0%, rgba(201,125,136,0.12) 100%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      left: -1.8rem;
+      z-index: 5;
+      background: var(--white);
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.8rem;
+      box-shadow: 0 12px 48px rgba(158,90,101,0.14);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 220px;
+    }
+    .hero-badge-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--rose-accent);
+      flex-shrink: 0;
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,125,136,0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(201,125,136,0); }
+    }
+    .hero-badge-text { font-size: 0.8rem; color: var(--text-mid); line-height: 1.4; }
+    .hero-badge-text strong { color: var(--rose-deep); font-weight: 500; display: block; }
+
+    /* Decorative petal shapes */
+    .petal {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .petal-1 {
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(242,217,220,0.5) 0%, transparent 70%);
+      top: -80px; right: -60px;
+    }
+    .petal-2 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(201,125,136,0.12) 0%, transparent 70%);
+      bottom: 80px; left: 40%;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section { padding: 7rem 8rem; }
+    .section-sm { padding: 5rem 8rem; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose-accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--rose-mid);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--rose-deep); }
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--text-mid);
+      max-width: 50ch;
+      line-height: 1.8;
+    }
+    .section-header { margin-bottom: 4rem; }
+
+    /* ===== SERVICES ===== */
+    .services-section { background: var(--rose-blush); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-top: 4rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 1.6rem;
+      padding: 2.8rem 2.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(201,125,136,0.1);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(158,90,101,0.12);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose-mid), var(--rose-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--rose-blush);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.6rem;
+      font-size: 1.4rem;
+    }
+    .service-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 0.9rem;
+    }
+    .service-text {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .service-tag {
+      margin-top: 1.6rem;
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--rose-accent);
+      border: 1px solid var(--rose-mid);
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+    }
+
+    /* ===== PROJETS ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--white);
+      border-radius: 1.4rem;
+      overflow: hidden;
+      border: 1px solid rgba(201,125,136,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 52px rgba(158,90,101,0.14);
+    }
+    .project-img {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+    .project-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .project-card:hover .project-img img { transform: scale(1.07); }
+    .project-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(158,90,101,0.35) 0%, transparent 60%);
+    }
+    .project-body { padding: 1.8rem 1.8rem 2rem; }
+    .project-meta-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--rose-accent);
+      margin-bottom: 0.7rem;
+    }
+    .project-name {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 0.7rem;
+      line-height: 1.3;
+    }
+    .project-desc {
+      font-size: 0.86rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+    }
+    .project-link {
+      font-size: 0.76rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--rose-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.9rem; }
+    .project-link::after { content: '→'; }
+
+    /* ===== ABOUT STRIP ===== */
+    .about-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--rose-blush);
+      border-radius: 2rem;
+      margin: 0 8rem;
+      overflow: hidden;
+      border: 1px solid rgba(201,125,136,0.15);
+    }
+    .about-left {
+      padding: 5rem 4.5rem;
+    }
+    .about-right {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+    }
+    .about-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.85);
+      mix-blend-mode: multiply;
+    }
+    .about-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(249,239,240,0.3) 0%, transparent 60%);
+      z-index: 1;
+    }
+    .about-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      line-height: 1.55;
+      margin-bottom: 1.6rem;
+      position: relative;
+    }
+    .about-quote::before {
+      content: '"';
+      font-size: 5rem;
+      color: var(--rose-mid);
+      font-family: var(--serif);
+      position: absolute;
+      top: -1.8rem;
+      left: -1rem;
+      opacity: 0.5;
+      line-height: 1;
+    }
+    .about-name {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--rose-accent);
+    }
+
+    /* ===== STATS ===== */
+    .stats-section { background: var(--white); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      margin-top: 4rem;
+    }
+    .stat-card {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-radius: 1.4rem;
+      background: var(--rose-blush);
+      border: 1px solid rgba(201,125,136,0.1);
+      transition: transform 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-4px); }
+    .stat-value {
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-weight: 400;
+      color: var(--rose-deep);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial-section { background: var(--rose-soft); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 1.4rem;
+      padding: 2.4rem;
+      border: 1px solid rgba(201,125,136,0.1);
+    }
+    .testimonial-stars {
+      color: var(--rose-accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .testimonial-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      line-height: 1.7;
+      margin-bottom: 1.6rem;
+    }
+    .testimonial-author {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+    .testimonial-author strong { color: var(--text-mid); font-weight: 500; display: block; }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      margin: 6rem 8rem;
+      background: linear-gradient(135deg, var(--rose-deep) 0%, var(--rose-accent) 100%);
+      border-radius: 2rem;
+      padding: 5rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 30%;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .cta-text-block { position: relative; z-index: 2; }
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 0.8rem;
+    }
+    .cta-title em { font-style: italic; }
+    .cta-sub {
+      font-size: 0.95rem;
+      color: rgba(255,252,253,0.75);
+      line-height: 1.7;
+      max-width: 42ch;
+    }
+    .cta-actions { display: flex; gap: 1.2rem; align-items: center; flex-shrink: 0; position: relative; z-index: 2; }
+    .btn-white {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--rose-deep);
+      background: var(--white);
+      padding: 1rem 2.2rem;
+      border-radius: 100px;
+      transition: transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(0,0,0,0.18); }
+    .btn-outline-white {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--white);
+      border: 1px solid rgba(255,252,253,0.45);
+      padding: 1rem 2.2rem;
+      border-radius: 100px;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .btn-outline-white:hover { background: rgba(255,252,253,0.1); border-color: var(--white); }
+
+    /* ===== CONTACT ===== */
+    .contact-section { background: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 4rem;
+    }
+    .contact-info-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .contact-info-text {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-mid);
+    }
+    .contact-detail-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--rose-blush);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+    .form-input, .form-textarea {
+      background: var(--rose-blush);
+      border: 1px solid rgba(201,125,136,0.2);
+      border-radius: 0.8rem;
+      padding: 0.95rem 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      font-weight: 300;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-light); }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--rose-accent);
+      box-shadow: 0 0 0 3px rgba(201,125,136,0.12);
+      background: var(--white);
+    }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-submit {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--rose-deep);
+      border: none;
+      padding: 1.1rem 2.6rem;
+      border-radius: 100px;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 6px 24px rgba(158,90,101,0.22);
+    }
+    .form-submit:hover {
+      background: var(--rose-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(158,90,101,0.3);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--text-dark);
+      color: rgba(255,252,253,0.65);
+      padding: 5rem 8rem 3rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255,252,253,0.08);
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand-name {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 0.9rem;
+    }
+    .footer-tagline {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      margin-bottom: 1.6rem;
+    }
+    .footer-socials { display: flex; gap: 0.8rem; }
+    .footer-social {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,252,253,0.07);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: rgba(255,252,253,0.55);
+      transition: background 0.2s, color 0.2s;
+    }
+    .footer-social:hover {
+      background: var(--rose-accent);
+      color: var(--white);
+    }
+    .footer-col-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col a {
+      font-size: 0.88rem;
+      color: rgba(255,252,253,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--rose-mid); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .footer-copy { color: rgba(255,252,253,0.35); }
+    .footer-heart { color: var(--rose-accent); }
+
+    /* ===== NEWSLETTER ===== */
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      margin-top: 0.5rem;
+    }
+    .newsletter-input {
+      background: rgba(255,252,253,0.07);
+      border: 1px solid rgba(255,252,253,0.12);
+      border-right: none;
+      border-radius: 100px 0 0 100px;
+      padding: 0.75rem 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      color: var(--white);
+      outline: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .newsletter-input::placeholder { color: rgba(255,252,253,0.3); }
+    .newsletter-btn {
+      background: var(--rose-accent);
+      border: none;
+      border-radius: 0 100px 100px 0;
+      padding: 0.75rem 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .newsletter-btn:hover { background: var(--rose-deep); }
+    .newsletter-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: rgba(255,252,253,0.4);
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .section, .section-sm { padding: 5rem 3rem; }
+      .nav { padding: 1.4rem 2.5rem; }
+      .nav-links { gap: 2rem; }
+      .hero-left { padding: 8rem 3rem 5rem; }
+      .cta-section, .about-strip { margin: 4rem 3rem; }
+      .footer { padding: 4rem 3rem 2.5rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 7rem 2rem 4rem; }
+      .hero-right { height: 320px; }
+      .hero-badge { display: none; }
+      .services-grid, .projects-grid, .stats-grid { grid-template-columns: 1fr; }
+      .testimonials-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-strip { grid-template-columns: 1fr; margin: 2rem; }
+      .about-right { min-height: 260px; }
+      .cta-section { flex-direction: column; margin: 2rem; padding: 3rem 2rem; }
+      .cta-actions { width: 100%; }
+      .section, .section-sm { padding: 4rem 1.5rem; }
+      .footer { padding: 3rem 1.5rem 2rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a class="nav-brand" href="#">Isabelle</a>
+    <ul class="nav-links">
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Travailler ensemble</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-kicker">Graphiste freelance</p>
+      <h1 class="hero-title">
+        Des créations qui donnent<br>
+        <em>vie à votre identité</em><br>
+        avec douceur et précision.
+      </h1>
+      <p class="hero-subtitle">
+        Je suis Isabelle, graphiste passionnée. Je conçois des univers visuels cohérents pour vos supports print, vos interfaces web et vos réseaux sociaux — avec une approche sur-mesure et une sensibilité esthétique affirmée.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#projets">Découvrir mes projets</a>
+        <a class="btn-ghost" href="#contact">Me contacter →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="petal petal-1"></div>
+      <div class="petal petal-2"></div>
+      <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1000&q=80" alt="Espace de travail graphiste élégant">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <div class="hero-badge-text">
+          <strong>Disponible</strong>
+          pour de nouveaux projets
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services-section" id="services">
+    <div class="section-header">
+      <p class="section-label">Ce que je fais</p>
+      <h2 class="section-title">Des services pensés pour<br><em>sublimer votre image</em></h2>
+      <p class="section-desc">Du papier à l'écran, en passant par vos réseaux, je vous accompagne avec une vision globale et cohérente de votre identité visuelle.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="service-icon">🖨</div>
+        <h3 class="service-title">Print</h3>
+        <p class="service-text">Cartes de visite, affiches, brochures, flyers, catalogues et packaging — chaque pièce imprimée est pensée avec soin pour marquer les esprits et traverser le temps.</p>
+        <span class="service-tag">Supports imprimés</span>
+      </article>
+      <article class="service-card reveal reveal-delay-1">
+        <div class="service-icon">💻</div>
+        <h3 class="service-title">Web</h3>
+        <p class="service-text">Interfaces élégantes, identités numériques et maquettes UI — je conçois des espaces digitaux intuitifs qui reflètent fidèlement votre univers de marque.</p>
+        <span class="service-tag">Design digital</span>
+      </article>
+      <article class="service-card reveal reveal-delay-2">
+        <div class="service-icon">✦</div>
+        <h3 class="service-title">Réseaux sociaux</h3>
+        <p class="service-text">Templates, publications, stories et stratégie visuelle — j'imagine des contenus cohérents et captivants pour que votre présence en ligne soit immédiatement reconnaissable.</p>
+        <span class="service-tag">Social media</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section class="section" id="projets">
+    <div class="section-header">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Projets <em>sélectionnés</em></h2>
+      <p class="section-desc">Un aperçu de mes dernières réalisations, entre rigueur graphique et sensibilité esthétique.</p>
+    </div>
+    <div class="projects-grid">
+      <article class="project-card reveal">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="Projet branding maison de thé">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <p class="project-meta-tag">Identité visuelle · Print</p>
+          <h3 class="project-name">Maison Élara</h3>
+          <p class="project-desc">Création d'une identité complète pour une maison de thé artisanale : logo, packaging, carte de visite et supports de communication imprimés dans un esprit doux et raffiné.</p>
+          <a class="project-link" href="#">Voir le projet</a>
+        </div>
+      </article>
+      <article class="project-card reveal reveal-delay-1">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?auto=format&fit=crop&w=800&q=80" alt="Projet design de site web">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <p class="project-meta-tag">Design web · UI/UX</p>
+          <h3 class="project-name">Studio Lumin</h3>
+          <p class="project-desc">Refonte complète du site web d'un studio photographique : architecture de l'information, maquettes interactives et système de design pour une expérience utilisateur fluide.</p>
+          <a class="project-link" href="#">Voir le projet</a>
+        </div>
+      </article>
+      <article class="project-card reveal reveal-delay-2">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80" alt="Projet réseaux sociaux">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <p class="project-meta-tag">Réseaux sociaux · Stratégie visuelle</p>
+          <h3 class="project-name">Florae Botanique</h3>
+          <p class="project-desc">Conception d'un univers Instagram cohérent pour une boutique de plantes : templates de posts, stories réutilisables et guide de ton visuel pour une communication autonome.</p>
+          <a class="project-link" href="#">Voir le projet</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip reveal" style="margin-bottom: 0;">
+    <div class="about-left">
+      <p class="section-label">À propos</p>
+      <blockquote class="about-quote">
+        Je crois qu'un bon design n'est pas seulement beau — il doit être juste, sincère et en accord parfait avec ce que vous êtes.
+      </blockquote>
+      <p class="about-name">— Isabelle, graphiste</p>
+      <p style="font-size:0.92rem; color: var(--text-mid); line-height: 1.8; margin-top: 1.6rem;">
+        Après plusieurs années à collaborer avec des marques, des institutions culturelles et des entrepreneurs, j'ai développé une approche précise et sensible du graphisme — toujours au service de votre histoire.
+      </p>
+      <a class="btn-ghost" style="margin-top: 2rem; display: inline-block;" href="#">En savoir plus →</a>
+    </div>
+    <div class="about-right">
+      <img src="https://images.unsplash.com/photo-1571624436279-b272aff752b5?auto=format&fit=crop&w=800&q=80" alt="Isabelle au travail dans son atelier">
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="section stats-section" style="padding-top: 6rem;">
+    <div class="section-header" style="text-align:center; align-items:center; display:flex; flex-direction:column;">
+      <p class="section-label">En chiffres</p>
+      <h2 class="section-title">Une pratique construite<br><em>projet après projet</em></h2>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card reveal">
+        <p class="stat-value">42</p>
+        <p class="stat-label">projets livrés avec attention et soin depuis le début de ma pratique</p>
+      </article>
+      <article class="stat-card reveal reveal-delay-1">
+        <p class="stat-value">5+</p>
+        <p class="stat-label">années d'expérience en graphisme, de la création jusqu'à la production finale</p>
+      </article>
+      <article class="stat-card reveal reveal-delay-2">
+        <p class="stat-value">98%</p>
+        <p class="stat-label">de clients satisfaits qui recommandent mon travail autour d'eux</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonial-section">
+    <div class="section-header">
+      <p class="section-label">Témoignages</p>
+      <h2 class="section-title">Ce que disent<br><em>mes clients</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal">
+        <p class="testimonial-stars">★★★★★</p>
+        <p class="testimonial-text">Isabelle a su capturer l'essence de notre marque dès la première proposition. Son sens du détail et sa capacité d'écoute sont remarquables — le résultat a dépassé toutes nos attentes.</p>
+        <p class="testimonial-author"><strong>Sophie Marchand</strong>Fondatrice, Maison Élara</p>
+      </article>
+      <article class="testimonial-card reveal reveal-delay-1">
+        <p class="testimonial-stars">★★★★★</p>
+        <p class="testimonial-text">Un vrai travail de fond, une esthétique impeccable et une livraison dans les délais. Notre présence sur Instagram a complètement changé depuis la collaboration avec Isabelle.</p>
+        <p class="testimonial-author"><strong>Thomas Verlaine</strong>Directeur, Florae Botanique</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section reveal">
+    <div class="cta-text-block">
+      <h2 class="cta-title">Prête à donner vie à<br><em>votre projet ?</em></h2>
+      <p class="cta-sub">Discutons ensemble de vos besoins et imaginons un univers visuel qui vous ressemble vraiment.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn-white" href="#contact">Démarrer un projet</a>
+      <a class="btn-outline-white" href="#projets">Voir mes projets</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Parlons de votre<br><em>prochain projet</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h3 class="contact-info-title">Je serais ravie d'en savoir plus sur votre projet.</h3>
+        <p class="contact-info-text">Que ce soit pour une refonte de votre identité visuelle, la création de supports print ou la gestion de vos réseaux — chaque projet est une nouvelle histoire à raconter ensemble.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <span>isabelle@graphiste.fr</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <span>Paris, France — disponible partout</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <span>Réponse sous 24 heures</span>
+        </div>
+      </div>
+      <form class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Prénom</label>
+            <input class="form-input" type="text" id="name" placeholder="Marie">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="company">Entreprise</label>
+            <input class="form-input" type="text" id="company" placeholder="Votre société">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <input class="form-input" type="email" id="email" placeholder="marie@exemple.fr">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="service">Type de projet</label>
+          <input class="form-input" type="text" id="service" placeholder="Print, web, réseaux…">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Votre message</label>
+          <textarea class="form-textarea" id="message" placeholder="Décrivez votre projet, vos délais, vos envies…"></textarea>
+        </div>
+        <button class="form-submit" type="submit">Envoyer le message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand-name">Isabelle</p>
+        <p class="footer-tagline">Graphiste freelance spécialisée en print, design web et réseaux sociaux. Basée à Paris, disponible partout.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="https://instagram.com" aria-label="Instagram">✦</a>
+          <a class="footer-social" href="https://behance.net" aria-label="Behance">Bē</a>
+          <a class="footer-social" href="https://pinterest.com" aria-label="Pinterest">P</a>
+          <a class="footer-social" href="https://linkedin.com" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Navigation</p>
+        <ul>
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">Services</p>
+        <ul>
+          <li><a href="#">Design print</a></li>
+          <li><a href="#">Design web</a></li>
+          <li><a href="#">Réseaux sociaux</a></li>
+          <li><a href="#">Identité visuelle</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Newsletter</p>
+        <p style="font-size:0.84rem; margin-bottom: 1rem; line-height: 1.7;">Inspirations graphiques et coulisses de mes projets, chaque mois dans votre boîte mail.</p>
+        <form class="newsletter-form">
+          <input class="newsletter-input" type="email" placeholder="Votre e-mail">
+          <button class="newsletter-btn" type="submit">OK</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Isabelle — Tous droits réservés</p>
+      <p style="font-size:0.8rem;">Fait avec <span class="footer-heart">♥</span> à Paris</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
